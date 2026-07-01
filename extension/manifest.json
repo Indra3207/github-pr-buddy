@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub PR Buddy",
+  "version": "1.0",
+  "description": "Analyzes GitHub Pull Requests for risk using Spring Boot Microservices.",
+  
+  "permissions": [
+    "storage", 
+    "activeTab",
+    "identity"
+  ],
+  
+  "host_permissions": [
+    "http://localhost/*",
+    "https://github.com/*"
+  ],
+  
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*/pull/*"],
+      "js": ["content.js"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Analyze PR"
+  }
+}

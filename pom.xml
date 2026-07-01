@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        PARENT POM — GitHub PR Buddy
+
+        This file does NOT contain any Java code.
+        Its only job is to:
+          1. Inherit from Spring Boot's parent (so all modules get Spring Boot defaults).
+          2. Declare the four child modules.
+          3. Lock dependency versions in one place (dependencyManagement).
+          4. Set shared properties like Java version.
+
+        Why inherit from spring-boot-starter-parent?
+          - It pre-configures Maven plugins (compiler, surefire, jar packaging).
+          - It sets sensible defaults for Spring Boot applications.
+          - Every child module automatically gets these defaults.
+    -->
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/> <!-- Lookup parent from Maven Central, not the filesystem -->
+    </parent>
+
+    <groupId>com.prbuddy</groupId>
+    <artifactId>github-pr-buddy</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging> <!-- "pom" means this is a parent — it produces no JAR itself -->
+    <name>GitHub PR Buddy</name>
+    <description>Backend for GitHub PR Buddy — a Chrome extension that summarizes pull requests</description>
+
+    <!--
+        PROPERTIES
+        Defined here once, inherited by every child module.
+    -->
+    <properties>
+        <java.version>21</java.version>
+        <spring-cloud.version>2023.0.3</spring-cloud.version>
+    </properties>
+
+    <!--
+        MODULES
+        Each entry here tells Maven: "this subdirectory is a child module — include it in the build."
+        The order here doesn't matter; Maven resolves the correct build order from dependencies.
+    -->
+    <modules>
+        <module>api-gateway</module>
+        <module>auth-service</module>
+        <module>pr-service</module>
+        <module>analysis-service</module>
+    </modules>
+
+    <!--
+        DEPENDENCY MANAGEMENT
+        This section does NOT add dependencies to child modules.
+        It only LOCKS VERSIONS so that when a child module declares a dependency,
+        it doesn't need to specify a version — it gets the version from here.
+
+        Think of it as a "version catalog."
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <!--
+                Spring Cloud BOM (Bill of Materials)
+                This imports version-managed entries for all Spring Cloud libraries
+                (Gateway, OpenFeign, etc.) so we don't have to specify their versions individually.
+            -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+        BUILD PLUGINS (inherited by all modules)
+    -->
+    <build>
+        <plugins>
+            <!-- JaCoCo (Java Code Coverage) Plugin -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

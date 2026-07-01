@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+github:
+  api:
+    base-url: https://api.github.com
+    token: ${GITHUB_TOKEN}
+
+analysis-service:
+  base-url: ${ANALYSIS_SERVICE_URL}
+
+logging:
+  level:
+    com.prbuddy.pr: INFO

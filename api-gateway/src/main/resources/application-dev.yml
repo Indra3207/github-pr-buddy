@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: false
+
+jwt:
+  secret: ${JWT_SECRET:pr-buddy-default-secret-change-in-production-must-be-32-chars}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.prbuddy.gateway: DEBUG

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub PR Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>PR Buddy</h1>
+    <div id="user-info" class="hidden">
+      <span id="username-display"></span>
+      <button id="logout-btn" class="text-btn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- State 1: Unauthenticated (Needs Login) -->
+    <section id="login-section">
+      <div class="welcome-box">
+        <h2>Secure Your Code</h2>
+        <p>Log in with GitHub to get AI-powered risk analysis for your pull requests.</p>
+        <button id="login-btn" class="primary-btn">Login with GitHub</button>
+      </div>
+      
+      <!-- Developer backdoor for local testing since we don't have a callback page -->
+      <div class="dev-login" style="margin-top: 20px;">
+        <input type="text" id="dev-jwt-input" placeholder="Paste JWT here for local test" />
+        <button id="dev-save-jwt-btn" class="secondary-btn">Save Token</button>
+      </div>
+    </section>
+
+    <!-- State 2: Authenticated, but not on a PR page -->
+    <section id="no-pr-section" class="hidden">
+      <div class="info-box">
+        <p>Please open a GitHub Pull Request page to analyze it.</p>
+      </div>
+    </section>
+
+    <!-- State 3: Authenticated, looking at a PR -->
+    <section id="app-section" class="hidden">
+      
+      <div class="pr-header">
+        <span id="pr-repo" class="tag">repo/name</span>
+        <span id="pr-number" class="tag number">#123</span>
+      </div>
+
+      <div class="action-bar" style="display: flex; gap: 8px;">
+        <button id="analyze-btn" class="primary-btn">Analyze Risk</button>
+        <button id="refresh-btn" class="secondary-btn" style="margin-top: 0; display: none;">Refresh</button>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loading-spinner" class="hidden">
+        <div class="spinner"></div>
+        <p>Analyzing code changes...</p>
+      </div>
+
+      <!-- Error Box -->
+      <div id="error-box" class="hidden error-box">
+        <p id="error-message"></p>
+      </div>
+
+      <!-- Results Panel -->
+      <div id="results-panel" class="hidden">
+        
+        <div class="score-card">
+          <div class="score-header">Risk Score</div>
+          <div id="risk-score" class="score-value">--</div>
+          <div id="risk-level" class="risk-badge">UNKNOWN</div>
+        </div>
+
+        <div class="details-card">
+          <h3>Analysis Summary</h3>
+          <p id="pr-summary">Run analysis to see the summary.</p>
+          
+          <div class="meta-info">
+            <div><strong>State:</strong> <span id="pr-state">--</span></div>
+            <div><strong>Reviews:</strong> <span id="pr-reviews">--</span></div>
+            <div><strong>Author:</strong> <span id="pr-author">--</span></div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: ${ALLOWED_EXTENSION_ORIGIN}
+            allowedMethods: "GET,POST,OPTIONS"
+            allowedHeaders: "Authorization,Content-Type"
+            allowCredentials: false
+
+jwt:
+  secret: ${JWT_SECRET}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.prbuddy.gateway: INFO

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.prbuddy</groupId>
+        <artifactId>github-pr-buddy</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>analysis-service</artifactId>
+    <name>Analysis Service</name>
+    <description>Receives PR data and produces risk scores and summaries using rule-based logic</description>
+
+    <dependencies>
+        <!--
+            Spring Web
+            This service exposes a REST endpoint that pr-service calls via OpenFeign.
+            It does NOT need JPA or PostgreSQL because it doesn't store data —
+            it only computes results and returns them.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Spring Validation
+            Provides @NotBlank, @NotNull, @Min and other validation annotations.
+            Used on request DTOs to validate incoming data automatically.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            NOTE: No spring-boot-starter-data-jpa here.
+            NOTE: No postgresql driver here.
+
+            This service is intentionally stateless.
+            It receives PR data from pr-service, computes a risk score and summary,
+            and returns the result. No data is persisted.
+
+            If we later need to store analysis history, we can add JPA then.
+            For now, keeping it lean follows the "simplest correct solution" rule.
+        -->
+        
+        <!-- Validation for incoming requests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Observability -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Testing: JUnit 5, Mockito, MockMvc -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,46 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Maven wrapper (optional — some projects include these)
+# !.mvn/wrapper/maven-wrapper.jar
+# !.mvn/wrapper/maven-wrapper.properties
+
+# Environment files
+.env
+*.env.local
+
+# Logs
+*.log
+hs_err_pid*.log
+
+# Database files
+*.h2.db
+
+# Coverage reports
+jacoco.exec
+
+# Spring Boot DevTools
+spring-shell.log
+
+# Node modules (if any tooling is added)
+node_modules/
+
+# Scratch/notes files
+context.md
+corerules.md
+projectrules.md
+
+# Gemini AI
+.gemini/

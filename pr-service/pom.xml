@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.prbuddy</groupId>
+        <artifactId>github-pr-buddy</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>pr-service</artifactId>
+    <name>PR Service</name>
+    <description>Fetches PR data from GitHub, stores analysis results in PostgreSQL</description>
+
+    <dependencies>
+        <!--
+            Spring Web
+            Same as auth-service — provides embedded Tomcat and REST controller support.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Spring Validation
+            Provides @NotBlank, @NotNull, @Min and other validation annotations.
+            Used on request DTOs to validate incoming data automatically.
+            Without this, @Valid in the controller would have no effect.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            Spring Data JPA
+            For saving PR analysis results, repo info, and summaries to PostgreSQL.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            PostgreSQL Driver
+            Runtime dependency for connecting to the database.
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            Spring Cloud OpenFeign
+            A declarative HTTP client that lets you call other services
+            using simple Java interfaces.
+
+            Example (we'll implement this later):
+              @FeignClient(name = "analysis-service", url = "http://localhost:8083")
+              public interface AnalysisClient {
+                  @PostMapping("/api/analysis/analyze")
+                  AnalysisResponse analyze(@RequestBody PrData data);
+              }
+
+            WHY FEIGN INSTEAD OF RestTemplate/WebClient?
+              - Feign is simpler: you write an interface, Spring implements it.
+              - No boilerplate HTTP code (no URL building, no response parsing).
+              - Perfect for service-to-service communication in a microservice setup.
+        -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        
+        <!-- Validation for incoming requests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Observability -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Testing: JUnit 5, Mockito, MockMvc -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- H2 in-memory database for @DataJpaTest -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

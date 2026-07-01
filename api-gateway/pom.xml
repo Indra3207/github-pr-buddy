@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        This module's parent is our root POM (github-pr-buddy).
+        That means it inherits:
+          - Java 21
+          - Spring Boot 3.3.5 defaults
+          - Spring Cloud version management
+    -->
+    <parent>
+        <groupId>com.prbuddy</groupId>
+        <artifactId>github-pr-buddy</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>api-gateway</artifactId>
+    <name>API Gateway</name>
+    <description>Routes all incoming requests to the correct backend service</description>
+
+    <dependencies>
+        <!--
+            Spring Cloud Gateway
+            This is a REACTIVE gateway built on top of Spring WebFlux (not Spring MVC).
+            It handles routing, filtering, and load balancing.
+
+            IMPORTANT: Do NOT add spring-boot-starter-web here.
+            Gateway uses WebFlux internally — mixing it with MVC causes startup errors.
+        -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+        </dependency>
+
+        <!--
+            JJWT — needed to validate JWT tokens at the gateway level.
+            The gateway checks every protected request's JWT signature and expiration
+            BEFORE forwarding the request to backend services.
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Spring Boot Maven Plugin
+                Makes this module a runnable JAR with an embedded server.
+                You can start it with: mvn spring-boot:run
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

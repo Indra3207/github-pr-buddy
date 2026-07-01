@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.prbuddy</groupId>
+        <artifactId>github-pr-buddy</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>auth-service</artifactId>
+    <name>Auth Service</name>
+    <description>Handles GitHub OAuth authentication and JWT token management</description>
+
+    <dependencies>
+        <!--
+            Spring Web (Servlet-based)
+            Provides the embedded Tomcat server and @RestController support.
+            This is the standard web starter — NOT reactive (that's only for the gateway).
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Spring Security
+            Adds authentication and authorization to this service.
+            By default, Spring Security locks down ALL endpoints.
+            We override this in SecurityConfig.java to permit all for now.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!--
+            Spring Data JPA
+            Provides the repository layer for database access.
+            JPA = Java Persistence API — it maps Java objects to database tables.
+            We'll use this later to store user information.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            PostgreSQL JDBC Driver
+            The actual driver that connects Java to a PostgreSQL database.
+            Spring Data JPA uses this under the hood.
+            Marked as "runtime" because it's only needed when the app runs, not at compile time.
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            Spring Validation
+            Provides @NotBlank, @NotNull annotations for DTO validation.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            Spring WebFlux (used ONLY for WebClient)
+            WebClient is the modern, non-blocking HTTP client that replaces RestTemplate.
+            We use it to call GitHub's OAuth and user profile APIs.
+            NOTE: We are NOT running a WebFlux server — we still use Tomcat (spring-boot-starter-web).
+            Adding WebFlux alongside Web just gives us access to WebClient.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
+        <!--
+            JJWT — JSON Web Token library
+            Three artifacts work together:
+              - jjwt-api: The public API (compile-time)
+              - jjwt-impl: The implementation (runtime-only)
+              - jjwt-jackson: JSON serialization for JWT claims (runtime-only)
+            Separating API from impl follows the "code to interfaces" principle.
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Testing: JUnit 5, Mockito, MockMvc -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

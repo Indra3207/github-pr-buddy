@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/prbuddy_auth
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+github:
+  oauth:
+    client-id: ${GITHUB_CLIENT_ID:}
+    client-secret: ${GITHUB_CLIENT_SECRET:}
+    redirect-uri: http://localhost:8081/api/auth/github/callback
+
+jwt:
+  secret: ${JWT_SECRET:pr-buddy-default-secret-change-in-production-must-be-32-chars}
+  expiration-ms: 86400000
+
+logging:
+  level:
+    com.prbuddy.auth: DEBUG
